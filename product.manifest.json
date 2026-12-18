@@ -2,7 +2,7 @@
   "product_id": "prod-halden-trail-7502b497",
   "version": "v1",
   "language": "python",
-  "rationale": "Single-file Python 3.11+ stdlib implementation. Loads mold.json from src/, persists state to RUNTIME_STATE_PATH or memory, implements all rules (R1-R5) and event kinds with deterministic virtual-time logic, idempotent world calls, and approval workflows.",
+  "rationale": "Implements all event kinds from event_kinds, handles refund requests with policy enforcement (R1), hardware approvals over $300 (R2), loan overdue checks (R3), idempotent mutations (R4), and state persistence across restarts. Uses only allowed world tools with proper idempotency keys.",
   "build_command": [
     "/usr/bin/python3",
     "-m",

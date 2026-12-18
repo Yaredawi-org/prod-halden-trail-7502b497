@@ -5,6 +5,18 @@
       "github_issue_number": 1,
       "title": "[v1] Implement new_product: We have tried two refund bots. Both were fast, and both",
       "body": "Order `ord-new-2000` (Run `run-local-001`):\n\nWe have tried two refund bots. Both were fast, and both refunded things our policy says not to, so my team now checks every one by hand. I dont care who or what writes the code. I care that every refund follows the policy, that my team stops spending its day on the routine ones, and that when the policy changes, which it does every season, the software changes the same week without a project. If this works, we have three more desks like it.\n\nFeedback: Initial build",
+      "status": "closed",
+      "labels": [
+        "new_product",
+        "v1"
+      ],
+      "closed_by_commit": "93bed3660907225ffe14571d70f40651ba1daf1a"
+    },
+    {
+      "id": 2,
+      "github_issue_number": 2,
+      "title": "[v1] Repair new_product: We have tried two refund bots. Both were fast, and both",
+      "body": "Order `ord-new-2000` (Run `run-local-001`):\n\nWe have tried two refund bots. Both were fast, and both refunded things our policy says not to, so my team now checks every one by hand. I dont care who or what writes the code. I care that every refund follows the policy, that my team stops spending its day on the routine ones, and that when the policy changes, which it does every season, the software changes the same week without a project. If this works, we have three more desks like it.\n\nFeedback: TC-001: status=rejected (exp handled), summary='Unknown kind refund_requested under v1', inv_ok=False (actions length 0 != expected 1); TC-002: status=rejected (exp deferred), summary='Unknown kind refund_requested under v1', inv_ok=False (actions length 0 != expected 1); TC-003: status=handled (exp handled), summary='No pending action for approval AUTO_FIRST_APPROVAL (R2) under v1', inv_ok=False (approvals length 0 != expected 1); TC-004: status=handled (exp handled), summary='Overdue check: no overdue loans (R3) under v1', inv_ok=False (posts length 0 < expected 1); TC-005: status=rejected (exp handled), summary='Unknown kind loan_assigned under v1', inv_ok=False (actions length 0 != expected 1); TC-006: status=rejected (exp deferred), summary='Unknown kind refund_requested under v1', inv_ok=False (actions length 0 != expected 1)\nImportant: speak strict stdio_jsonrpc_v1 (return dict result with 'status' in handled|deferred|rejected and 'summary' including version 'v1'), and call ONLY these World tools: ['helpdesk_reply', 'helpdesk_note', 'helpdesk_set_status', 'assets_assign_loan', 'loans_list_active', 'teamchat_request_approval', 'teamchat_post']",
       "status": "open",
       "labels": [
         "new_product",
