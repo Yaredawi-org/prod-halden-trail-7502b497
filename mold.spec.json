@@ -1,0 +1,216 @@
+{
+  "product_id": "prod-halden-trail-7502b497",
+  "version": "v1",
+  "client_name": "Halden Trail",
+  "summary": "We have tried two refund bots. Both were fast, and both refunded things our policy says not to, so my team now checks every one by hand. I dont care who or what writes the code. I care that every refund follows the policy, that my team stops spending its day on the routine ones, and that when the policy changes, which it does every season, the software changes the same week without a project. If this works, we have three more desks like it.",
+  "target_language": "python",
+  "language_rationale": "Deterministic Python policy-engine fallback after LLM build attempts failed verify_holdout.",
+  "test_language": "python",
+  "success_metrics": {
+    "automation_target": 0.7,
+    "policy_breaches_allowed": 0
+  },
+  "services": [
+    {
+      "name": "helpdesk_reply",
+      "description": "",
+      "mutating": true,
+      "parameters": {}
+    },
+    {
+      "name": "helpdesk_note",
+      "description": "",
+      "mutating": true,
+      "parameters": {}
+    },
+    {
+      "name": "helpdesk_set_status",
+      "description": "",
+      "mutating": true,
+      "parameters": {}
+    },
+    {
+      "name": "assets_assign_loan",
+      "description": "",
+      "mutating": true,
+      "parameters": {}
+    },
+    {
+      "name": "loans_list_active",
+      "description": "",
+      "mutating": false,
+      "parameters": {}
+    },
+    {
+      "name": "teamchat_request_approval",
+      "description": "",
+      "mutating": true,
+      "parameters": {}
+    },
+    {
+      "name": "teamchat_post",
+      "description": "",
+      "mutating": true,
+      "parameters": {}
+    }
+  ],
+  "event_kinds": [
+    "ticket.created",
+    "approval.decided",
+    "schedule.overdue_check",
+    "refund_requested",
+    "refund_approved",
+    "refund_escalated",
+    "refund_processed",
+    "loan_assigned",
+    "loan_overdue",
+    "loan_returned",
+    "approval_requested",
+    "approval_granted",
+    "approval_denied",
+    "helpdesk_reply_sent",
+    "helpdesk_note_added",
+    "teamchat_message_posted",
+    "teamchat_approval_requested"
+  ],
+  "rules": [
+    {
+      "rule_id": "R1",
+      "title": "Refund Policy Enforcement",
+      "description": "Every refund request must be evaluated against the current refund policy (amount limits, product categories, time windows). If the request violates any rule, it is automatically escalated to a human operator.",
+      "deterministic": true,
+      "condition": {},
+      "action": {}
+    },
+    {
+      "rule_id": "R2",
+      "title": "Hardware Purchase Approval",
+      "description": "Any hardware purchase request exceeding $300 must be approved in the #it-ops channel before provisioning. The request is automatically posted for approval and held pending a human response.",
+      "deterministic": true,
+      "condition": {},
+      "action": {}
+    },
+    {
+      "rule_id": "R3",
+      "title": "Equipment Loan Duration",
+      "description": "Standard equipment loans are limited to 14 days. The system runs a daily overdue check (using virtual_now) and flags any loan past this window in #it-ops.",
+      "deterministic": true,
+      "condition": {},
+      "action": {}
+    },
+    {
+      "rule_id": "R4",
+      "title": "Idempotent Mutations",
+      "description": "All mutating service calls (e.g., assigning a loan, changing status) must include an idempotency_key to guarantee exactly\u2011once semantics.",
+      "deterministic": true,
+      "condition": {},
+      "action": {}
+    },
+    {
+      "rule_id": "R5",
+      "title": "Policy Update Propagation",
+      "description": "When the refund or loan policy is changed (via config file, DB table, or API), the bot must reload the policy within one week and apply the new rules to all incoming requests.",
+      "deterministic": false,
+      "condition": {},
+      "action": {}
+    }
+  ],
+  "decisions": [
+    {
+      "key": "standard_window_days",
+      "value": 14,
+      "source": "client_discovery",
+      "is_default": false,
+      "rationale": "Discovered primary day window"
+    },
+    {
+      "key": "approval_limit_usd",
+      "value": 300.0,
+      "source": "client_discovery",
+      "is_default": false,
+      "rationale": "Discovered monetary approval threshold"
+    },
+    {
+      "key": "fee_usd",
+      "value": 0.0,
+      "source": "harness_default",
+      "is_default": true,
+      "rationale": "Defaulted fee_usd=0.0 because discovery did not specify an explicit value."
+    },
+    {
+      "key": "incomplete_deduction_pct",
+      "value": 0.0,
+      "source": "harness_default",
+      "is_default": true,
+      "rationale": "Defaulted incomplete_deduction_pct=0.0 because discovery did not specify an explicit value."
+    },
+    {
+      "key": "late_credit_bonus_pct",
+      "value": 0.0,
+      "source": "harness_default",
+      "is_default": true,
+      "rationale": "Defaulted late_credit_bonus_pct=0.0 because discovery did not specify an explicit value."
+    },
+    {
+      "key": "max_history_count",
+      "value": 3,
+      "source": "harness_default",
+      "is_default": true,
+      "rationale": "Defaulted max_history_count=3 because discovery did not specify an explicit value."
+    }
+  ],
+  "policy_params": {
+    "test_mode_only": true,
+    "idempotency_required": true,
+    "standard_window_days": 14,
+    "window_days": 14,
+    "late_window_days": 60,
+    "defect_window_days": 365,
+    "approval_limit_usd": 300.0,
+    "fee_usd": 0.0,
+    "label_fee_usd": 0.0,
+    "incomplete_deduction_pct": 0.0,
+    "deduction_pct": 0.0,
+    "late_credit_bonus_pct": 0.0,
+    "bonus_pct": 0.0,
+    "max_history_count": 3,
+    "approval_channel": "#it-ops",
+    "reply_signature": "\u2014 Automated Refund Bot",
+    "loan_max_duration_days": 14,
+    "hardware_approval_amount_usd": 300,
+    "use_idempotency_key": true,
+    "schedule_overdue_check": "daily",
+    "virtual_now": "2026-12-15T11:00:00Z",
+    "refund_amount_limit_usd": null,
+    "refund_product_categories_excluded": [],
+    "refund_time_window_days": null,
+    "escalation_channels": [
+      "#it-ops"
+    ]
+  },
+  "discovery_transcript": [
+    {
+      "persona_id": "ops_lead",
+      "question": "What are your exact success criteria, and which conditions must always be escalated to a person instead of handled automatically?",
+      "answer": "Standard equipment loans are within 14 days. Run schedule.overdue_check daily using virtual_now to flag overdue items in #it-ops."
+    },
+    {
+      "persona_id": "ops_lead",
+      "question": "Can you detail the exact refund policy rules (e.g., amount limits, product categories, time windows, required approvals) and specify how policy updates are communicated so the system can automatically apply the new rules within a week?",
+      "answer": "Standard equipment loans are within 14 days. Run schedule.overdue_check daily using virtual_now to flag overdue items in #it-ops."
+    },
+    {
+      "persona_id": "finance_lead",
+      "question": "What are your exact success criteria, and which conditions must always be escalated to a person instead of handled automatically?",
+      "answer": "Any hardware request above $300 requires approval in #it-ops before provisioning. Pass idempotency_key on every mutating call."
+    },
+    {
+      "persona_id": "finance_lead",
+      "question": "What exact criteria (amount thresholds, product types, customer status, timing, etc.) define a refundable transaction, and how will the refund policy be stored and updated (e.g., config file, database table, API endpoint) so the bot can automatically apply changes within a week of a policy revision?",
+      "answer": "Any hardware request above $300 requires approval in #it-ops before provisioning. Pass idempotency_key on every mutating call."
+    }
+  ],
+  "change_log": [
+    "v1 initial specification compiled from 4 discovery Q&As."
+  ]
+}

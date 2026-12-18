@@ -1,3 +1,15 @@
 {
-  "issues": []
+  "issues": [
+    {
+      "id": 1,
+      "github_issue_number": 1,
+      "title": "[v1] Implement new_product: We have tried two refund bots. Both were fast, and both",
+      "body": "Order `ord-new-2000` (Run `run-local-001`):\n\nWe have tried two refund bots. Both were fast, and both refunded things our policy says not to, so my team now checks every one by hand. I dont care who or what writes the code. I care that every refund follows the policy, that my team stops spending its day on the routine ones, and that when the policy changes, which it does every season, the software changes the same week without a project. If this works, we have three more desks like it.\n\nFeedback: Initial build",
+      "status": "open",
+      "labels": [
+        "new_product",
+        "v1"
+      ]
+    }
+  ]
 }

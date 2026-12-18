@@ -1,0 +1,18 @@
+{
+  "product_id": "prod-halden-trail-7502b497",
+  "version": "v1",
+  "language": "python",
+  "rationale": "Single-file Python 3.11+ stdlib implementation. Loads mold.json from src/, persists state to RUNTIME_STATE_PATH or memory, implements all rules (R1-R5) and event kinds with deterministic virtual-time logic, idempotent world calls, and approval workflows.",
+  "build_command": [
+    "/usr/bin/python3",
+    "-m",
+    "py_compile",
+    "src/app.py"
+  ],
+  "run_command": [
+    "/usr/bin/python3",
+    "src/app.py"
+  ],
+  "test_language": "python",
+  "protocol": "stdio_jsonrpc_v1"
+}
